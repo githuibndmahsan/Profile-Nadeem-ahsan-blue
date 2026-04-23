@@ -16,6 +16,10 @@ import {
   Sigma,
   PenLine,
   School,
+  Cake,
+  Download,
+  Languages as LanguagesIcon,
+  CheckCircle2,
 } from "lucide-react";
 
 /* ---------- Data ---------- */
@@ -41,33 +45,33 @@ const projects = [
   {
     tag: "YouTube Channel",
     title: "Bloom Online Academy",
-    desc: "An educational channel publishing lessons, problem walk-throughs, and study guides for SSC, HSSC and Cambridge candidates.",
-    meta: ["Video lessons", "Past-paper solutions", "Study guides"],
+    desc: "Educational content creator on YouTube — lessons and study material for Mathematics and Computer Science learners.",
+    meta: ["Video lessons", "Educational content", "@BloomOnlineAcademy"],
     href: "https://www.youtube.com/@BloomOnlineAcademy",
     icon: Youtube,
     cta: "Watch on YouTube",
   },
   {
-    tag: "Curriculum",
-    title: "O / A Level Computer Science Programme",
-    desc: "A complete Cambridge-aligned syllabus delivered at iGA Academy — paper-by-paper structure, weekly assessments, and targeted revision sprints.",
-    meta: ["Cambridge 9618 / 2210", "Theory + practical", "Past-paper drills"],
+    tag: "Cambridge Teaching",
+    title: "O / A Level Computer Science",
+    desc: "Teaching Cambridge O and A Level Computer Science at iGA Academy, DHA Phase 3 — guiding students through theory and exam preparation.",
+    meta: ["Cambridge syllabus", "O Level", "A Level"],
     icon: Code2,
-    cta: "Programme outline",
+    cta: "Get in touch",
   },
   {
     tag: "Robotics",
-    title: "School Robotics Lab",
-    desc: "Designed and led the robotics curriculum at American Lycetuff (DHA), introducing students to circuits, sensors, and block-based programming.",
-    meta: ["Hands-on builds", "Block & text coding", "Team projects"],
+    title: "Robotics & Computer Science Class",
+    desc: "Led Computer Science and Robotics classes at American Lycetuff School, DHA Campus, Lahore — introducing students to practical CS concepts.",
+    meta: ["Robotics", "Practical CS", "School curriculum"],
     icon: Cpu,
-    cta: "View modules",
+    cta: "Get in touch",
   },
   {
-    tag: "1-on-1 Tutoring",
-    title: "Online Mathematics Coaching",
-    desc: "Personalised online sessions for SSC and HSSC students — diagnostic assessment, custom worksheets, and weekly progress tracking.",
-    meta: ["Algebra · Calculus", "Probability · Stats", "Board prep"],
+    tag: "Online & Academies",
+    title: "Maths & CS Tutoring",
+    desc: "One-to-one and small-group tuition for SSC and HSSC students across Lahore and online — covering Mathematics and Computer Science.",
+    meta: ["SSC", "HSSC", "Online & in-person"],
     icon: Sigma,
     cta: "Book a session",
   },
@@ -82,9 +86,13 @@ const skillsCore = [
   { label: "Robotics & Practical CS", level: 80, icon: Cpu, note: "Sensors, microcontrollers" },
 ];
 
-const curricula = ["SSC", "HSSC", "O Level", "A Level", "Cambridge 9618", "Cambridge 2210"];
-const tools = ["Zoom", "Google Meet", "Jamboard", "Python", "C++", "MS Office"];
-const languages = ["Urdu", "English", "Punjabi"];
+const curricula = ["SSC", "HSSC", "O Level", "A Level"];
+const teachingModes = ["Classroom Teaching", "Online Teaching", "One-to-one Tutoring", "Small Group"];
+const languages = [
+  { name: "Urdu", level: "Native" },
+  { name: "English", level: "Fluent" },
+  { name: "Punjabi", level: "Native" },
+];
 
 /* ---------- Motion ---------- */
 
@@ -178,6 +186,33 @@ const Index = () => {
               <Sparkles className="size-4 text-gold" />
               See projects
             </a>
+            <a
+              href="/Muhammad-Nadeem-Ahsan-CV.pdf"
+              download
+              className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+            >
+              <Download className="size-4" />
+              Download CV
+            </a>
+          </motion.div>
+
+          {/* Quick contact strip */}
+          <motion.div
+            initial="hidden"
+            animate="show"
+            custom={4}
+            variants={fadeUp}
+            className="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-sm text-muted-foreground"
+          >
+            <a href="mailto:ndmahsan@gmail.com" className="inline-flex items-center gap-2 hover:text-foreground transition-colors">
+              <Mail className="size-4 text-gold" /> ndmahsan@gmail.com
+            </a>
+            <a href="tel:+923009623321" className="inline-flex items-center gap-2 hover:text-foreground transition-colors">
+              <Phone className="size-4 text-gold" /> 0300 — 9623321
+            </a>
+            <span className="inline-flex items-center gap-2">
+              <MapPin className="size-4 text-gold" /> Lahore, Pakistan
+            </span>
           </motion.div>
 
           <motion.div
@@ -227,7 +262,40 @@ const Index = () => {
                 My approach is patient and structured. Strong fundamentals, clear lesson plans, and assessment that
                 actually moves the needle on student performance.
               </p>
+
+              <ul className="pt-4 grid sm:grid-cols-2 gap-x-6 gap-y-3 text-base">
+                {[
+                  "Experienced Math & CS teacher",
+                  "SSC, HSSC, O & A Level",
+                  "Online & classroom teaching",
+                  "Lesson planning & assessment",
+                ].map((b) => (
+                  <li key={b} className="flex items-start gap-2 text-foreground/80">
+                    <CheckCircle2 className="size-4 text-gold mt-1 shrink-0" />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
+          </div>
+
+          {/* Fast facts panel */}
+          <div className="mt-16 grid grid-cols-2 md:grid-cols-4 border border-foreground/15 bg-card divide-x divide-foreground/15">
+            {[
+              { icon: MapPin, label: "Based in", value: "Lahore, Pakistan" },
+              { icon: Cake, label: "Date of birth", value: "11 Oct 1978" },
+              { icon: School, label: "Alma mater", value: "IUB" },
+              { icon: Youtube, label: "YouTube", value: "@BloomOnlineAcademy" },
+            ].map((f) => (
+              <div key={f.label} className="p-5 md:p-6">
+                <div className="flex items-center gap-2 font-mono-c text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                  <f.icon className="size-3.5 text-gold" /> {f.label}
+                </div>
+                <div className="mt-2 font-display text-lg md:text-xl text-foreground/90 break-words">
+                  {f.value}
+                </div>
+              </div>
+            ))}
           </div>
 
           {/* Experience timeline */}
@@ -417,10 +485,10 @@ const Index = () => {
             </div>
             <div>
               <div className="font-mono-c text-[11px] uppercase tracking-[0.2em] text-muted-foreground mb-4 flex items-center gap-2">
-                <Cpu className="size-3.5 text-gold" /> Tools
+                <Users className="size-3.5 text-gold" /> Teaching modes
               </div>
               <div className="flex flex-wrap gap-2">
-                {tools.map((t) => (
+                {teachingModes.map((t) => (
                   <span key={t} className="font-mono-c text-[11px] uppercase tracking-[0.18em] px-3 py-1.5 border border-foreground/20 text-foreground/80">
                     {t}
                   </span>
@@ -429,15 +497,20 @@ const Index = () => {
             </div>
             <div>
               <div className="font-mono-c text-[11px] uppercase tracking-[0.2em] text-muted-foreground mb-4 flex items-center gap-2">
-                <Users className="size-3.5 text-gold" /> Languages
+                <LanguagesIcon className="size-3.5 text-gold" /> Languages
               </div>
-              <div className="flex flex-wrap gap-3">
+              <ul className="space-y-2">
                 {languages.map((l) => (
-                  <span key={l} className="font-display italic text-2xl text-foreground/80">
-                    {l}<span className="text-gold">.</span>
-                  </span>
+                  <li key={l.name} className="flex items-baseline justify-between gap-3 border-b border-foreground/10 pb-2">
+                    <span className="font-display italic text-xl text-foreground/85">
+                      {l.name}<span className="text-gold">.</span>
+                    </span>
+                    <span className="font-mono-c text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                      {l.level}
+                    </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
         </div>
