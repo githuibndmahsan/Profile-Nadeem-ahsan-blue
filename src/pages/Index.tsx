@@ -381,7 +381,7 @@ const Index = () => {
                 key={p.title}
                 href={p.href ?? "#contact"}
                 target={p.href ? "_blank" : undefined}
-                rel={p.href ? "noreferrer" : undefined}
+                rel={p.href ? "noopener noreferrer" : undefined}
                 initial="hidden"
                 whileInView="show"
                 viewport={{ once: true, margin: "-60px" }}
