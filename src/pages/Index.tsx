@@ -16,6 +16,10 @@ import {
   Sigma,
   PenLine,
   School,
+  Cake,
+  Download,
+  Languages as LanguagesIcon,
+  CheckCircle2,
 } from "lucide-react";
 
 /* ---------- Data ---------- */
@@ -41,33 +45,33 @@ const projects = [
   {
     tag: "YouTube Channel",
     title: "Bloom Online Academy",
-    desc: "An educational channel publishing lessons, problem walk-throughs, and study guides for SSC, HSSC and Cambridge candidates.",
-    meta: ["Video lessons", "Past-paper solutions", "Study guides"],
+    desc: "Educational content creator on YouTube — lessons and study material for Mathematics and Computer Science learners.",
+    meta: ["Video lessons", "Educational content", "@BloomOnlineAcademy"],
     href: "https://www.youtube.com/@BloomOnlineAcademy",
     icon: Youtube,
     cta: "Watch on YouTube",
   },
   {
-    tag: "Curriculum",
-    title: "O / A Level Computer Science Programme",
-    desc: "A complete Cambridge-aligned syllabus delivered at iGA Academy — paper-by-paper structure, weekly assessments, and targeted revision sprints.",
-    meta: ["Cambridge 9618 / 2210", "Theory + practical", "Past-paper drills"],
+    tag: "Cambridge Teaching",
+    title: "O / A Level Computer Science",
+    desc: "Teaching Cambridge O and A Level Computer Science at iGA Academy, DHA Phase 3 — guiding students through theory and exam preparation.",
+    meta: ["Cambridge syllabus", "O Level", "A Level"],
     icon: Code2,
-    cta: "Programme outline",
+    cta: "Get in touch",
   },
   {
     tag: "Robotics",
-    title: "School Robotics Lab",
-    desc: "Designed and led the robotics curriculum at American Lycetuff (DHA), introducing students to circuits, sensors, and block-based programming.",
-    meta: ["Hands-on builds", "Block & text coding", "Team projects"],
+    title: "Robotics & Computer Science Class",
+    desc: "Led Computer Science and Robotics classes at American Lycetuff School, DHA Campus, Lahore — introducing students to practical CS concepts.",
+    meta: ["Robotics", "Practical CS", "School curriculum"],
     icon: Cpu,
-    cta: "View modules",
+    cta: "Get in touch",
   },
   {
-    tag: "1-on-1 Tutoring",
-    title: "Online Mathematics Coaching",
-    desc: "Personalised online sessions for SSC and HSSC students — diagnostic assessment, custom worksheets, and weekly progress tracking.",
-    meta: ["Algebra · Calculus", "Probability · Stats", "Board prep"],
+    tag: "Online & Academies",
+    title: "Maths & CS Tutoring",
+    desc: "One-to-one and small-group tuition for SSC and HSSC students across Lahore and online — covering Mathematics and Computer Science.",
+    meta: ["SSC", "HSSC", "Online & in-person"],
     icon: Sigma,
     cta: "Book a session",
   },
@@ -82,9 +86,13 @@ const skillsCore = [
   { label: "Robotics & Practical CS", level: 80, icon: Cpu, note: "Sensors, microcontrollers" },
 ];
 
-const curricula = ["SSC", "HSSC", "O Level", "A Level", "Cambridge 9618", "Cambridge 2210"];
-const tools = ["Zoom", "Google Meet", "Jamboard", "Python", "C++", "MS Office"];
-const languages = ["Urdu", "English", "Punjabi"];
+const curricula = ["SSC", "HSSC", "O Level", "A Level"];
+const teachingModes = ["Classroom Teaching", "Online Teaching", "One-to-one Tutoring", "Small Group"];
+const languages = [
+  { name: "Urdu", level: "Native" },
+  { name: "English", level: "Fluent" },
+  { name: "Punjabi", level: "Native" },
+];
 
 /* ---------- Motion ---------- */
 
