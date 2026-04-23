@@ -12,7 +12,13 @@ import {
   MapPin,
   ArrowUpRight,
   Sparkles,
+  Cpu,
+  Sigma,
+  PenLine,
+  School,
 } from "lucide-react";
+
+/* ---------- Data ---------- */
 
 const experience = [
   { role: "Maths & Computer Science Tutor", place: "Online & Academies", note: "Private tuition, exam prep" },
@@ -25,18 +31,62 @@ const experience = [
   { role: "Maths & Computer Lecturer", place: "Various Institutes — Lahore & Bahawalpur", note: "Multi-level instruction" },
 ];
 
-const skills = [
-  { label: "Mathematics & CS Teaching", icon: BookOpen },
-  { label: "Online Teaching", icon: Users },
-  { label: "Lesson Planning", icon: Sparkles },
-  { label: "Student Assessment", icon: Code2 },
-];
-
 const education = [
   { deg: "MCS", inst: "Islamia University of Bahawalpur", focus: "Master of Computer Science" },
   { deg: "B.Ed.", inst: "Islamia University of Bahawalpur", focus: "Bachelor of Education" },
   { deg: "B.Sc.", inst: "Islamia University of Bahawalpur", focus: "Mathematics & Computer Science" },
 ];
+
+const projects = [
+  {
+    tag: "YouTube Channel",
+    title: "Bloom Online Academy",
+    desc: "An educational channel publishing lessons, problem walk-throughs, and study guides for SSC, HSSC and Cambridge candidates.",
+    meta: ["Video lessons", "Past-paper solutions", "Study guides"],
+    href: "https://www.youtube.com/@BloomOnlineAcademy",
+    icon: Youtube,
+    cta: "Watch on YouTube",
+  },
+  {
+    tag: "Curriculum",
+    title: "O / A Level Computer Science Programme",
+    desc: "A complete Cambridge-aligned syllabus delivered at iGA Academy — paper-by-paper structure, weekly assessments, and targeted revision sprints.",
+    meta: ["Cambridge 9618 / 2210", "Theory + practical", "Past-paper drills"],
+    icon: Code2,
+    cta: "Programme outline",
+  },
+  {
+    tag: "Robotics",
+    title: "School Robotics Lab",
+    desc: "Designed and led the robotics curriculum at American Lycetuff (DHA), introducing students to circuits, sensors, and block-based programming.",
+    meta: ["Hands-on builds", "Block & text coding", "Team projects"],
+    icon: Cpu,
+    cta: "View modules",
+  },
+  {
+    tag: "1-on-1 Tutoring",
+    title: "Online Mathematics Coaching",
+    desc: "Personalised online sessions for SSC and HSSC students — diagnostic assessment, custom worksheets, and weekly progress tracking.",
+    meta: ["Algebra · Calculus", "Probability · Stats", "Board prep"],
+    icon: Sigma,
+    cta: "Book a session",
+  },
+];
+
+const skillsCore = [
+  { label: "Mathematics Teaching", level: 95, icon: Sigma, note: "Algebra, calculus, geometry, statistics" },
+  { label: "Computer Science Teaching", level: 95, icon: Code2, note: "Theory, programming, problem-solving" },
+  { label: "Online Teaching", level: 90, icon: Users, note: "Zoom / Meet, digital whiteboards" },
+  { label: "Lesson Planning", level: 92, icon: PenLine, note: "Scheme of work, weekly plans" },
+  { label: "Student Assessment", level: 88, icon: BookOpen, note: "Diagnostic & formative" },
+  { label: "Robotics & Practical CS", level: 80, icon: Cpu, note: "Sensors, microcontrollers" },
+];
+
+const curricula = ["SSC", "HSSC", "O Level", "A Level", "Cambridge 9618", "Cambridge 2210"];
+const tools = ["Zoom", "Google Meet", "Jamboard", "Python", "C++", "MS Office"];
+const languages = ["Urdu", "English", "Punjabi"];
+
+/* ---------- Motion ---------- */
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 24 },
@@ -47,20 +97,22 @@ const fadeUp: Variants = {
   }),
 };
 
+/* ---------- Page ---------- */
+
 const Index = () => {
   return (
     <div className="min-h-screen bg-background text-foreground paper-grain selection:bg-gold/30">
-      {/* Top bar */}
+      {/* ============ NAV ============ */}
       <header className="sticky top-0 z-40 backdrop-blur-md bg-background/70 border-b border-border/60">
         <div className="container flex items-center justify-between h-16">
-          <a href="#top" className="font-display text-xl tracking-tight">
+          <a href="#home" className="font-display text-xl tracking-tight">
             M<span className="text-gold">·</span>N<span className="text-gold">·</span>Ahsan
           </a>
           <nav className="hidden md:flex gap-8 text-sm text-muted-foreground">
+            <a href="#home" className="hover:text-foreground transition-colors">Home</a>
             <a href="#about" className="hover:text-foreground transition-colors">About</a>
-            <a href="#experience" className="hover:text-foreground transition-colors">Experience</a>
-            <a href="#education" className="hover:text-foreground transition-colors">Education</a>
-            <a href="#youtube" className="hover:text-foreground transition-colors">YouTube</a>
+            <a href="#projects" className="hover:text-foreground transition-colors">Projects</a>
+            <a href="#skills" className="hover:text-foreground transition-colors">Skills</a>
             <a href="#contact" className="hover:text-foreground transition-colors">Contact</a>
           </nav>
           <a
@@ -72,13 +124,13 @@ const Index = () => {
         </div>
       </header>
 
-      {/* Hero */}
-      <section id="top" className="relative overflow-hidden">
+      {/* ============ 01 — HOME ============ */}
+      <section id="home" className="relative overflow-hidden">
         <div className="container pt-20 pb-28 md:pt-32 md:pb-40">
           <motion.div initial="hidden" animate="show" variants={fadeUp} className="flex items-center gap-3 mb-8">
             <span className="h-px w-10 bg-foreground/60" />
             <span className="font-mono-c text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
-              Educator · Lahore, Pakistan · Est. 2003
+              01 — Home · Lahore, Pakistan
             </span>
           </motion.div>
 
@@ -120,17 +172,14 @@ const Index = () => {
               <ArrowUpRight className="size-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </a>
             <a
-              href="https://www.youtube.com/@BloomOnlineAcademy"
-              target="_blank"
-              rel="noreferrer"
+              href="#projects"
               className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium border border-foreground/30 hover:border-foreground transition-colors"
             >
-              <Youtube className="size-4 text-gold" />
-              Bloom Online Academy
+              <Sparkles className="size-4 text-gold" />
+              See projects
             </a>
           </motion.div>
 
-          {/* Stat strip */}
           <motion.div
             initial="hidden"
             animate="show"
@@ -152,7 +201,6 @@ const Index = () => {
           </motion.div>
         </div>
 
-        {/* Decorative serif glyph */}
         <div
           aria-hidden
           className="pointer-events-none absolute -right-10 -bottom-20 md:-right-24 md:-bottom-40 font-display italic text-[20rem] md:text-[32rem] leading-none text-foreground/[0.04] select-none"
@@ -161,116 +209,69 @@ const Index = () => {
         </div>
       </section>
 
-      {/* About */}
+      {/* ============ 02 — ABOUT ============ */}
       <section id="about" className="border-t border-foreground/10 bg-paper-deep/40">
-        <div className="container py-24 md:py-32 grid md:grid-cols-12 gap-12">
-          <div className="md:col-span-4">
-            <span className="font-mono-c text-[11px] uppercase tracking-[0.25em] text-gold">— 01 / About</span>
-            <h2 className="mt-4 font-display text-4xl md:text-5xl leading-tight">A teacher, first.</h2>
-          </div>
-          <div className="md:col-span-7 md:col-start-6 space-y-6 text-lg leading-relaxed text-foreground/85">
-            <p>
-              I'm a Mathematics and Computer Science educator based in Lahore. Over two decades I've taught across
-              public colleges, premier private schools, and one-to-one online — from primary classrooms to{" "}
-              <span className="font-display italic">A Level Cambridge candidates</span>.
-            </p>
-            <p className="text-muted-foreground">
-              My approach is patient and structured. Strong fundamentals, clear lesson plans, and assessment that
-              actually moves the needle on student performance.
-            </p>
-            <div className="pt-4 flex flex-wrap gap-2">
-              {["SSC", "HSSC", "O Level", "A Level", "Robotics", "Online tutoring"].map((t) => (
-                <span
-                  key={t}
-                  className="font-mono-c text-[11px] uppercase tracking-[0.18em] px-3 py-1.5 border border-foreground/20 text-muted-foreground"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Experience */}
-      <section id="experience" className="border-t border-foreground/10">
         <div className="container py-24 md:py-32">
-          <div className="grid md:grid-cols-12 gap-12 mb-16">
+          <div className="grid md:grid-cols-12 gap-12">
             <div className="md:col-span-4">
-              <span className="font-mono-c text-[11px] uppercase tracking-[0.25em] text-gold">— 02 / Experience</span>
-              <h2 className="mt-4 font-display text-4xl md:text-5xl leading-tight">Where I've taught.</h2>
+              <span className="font-mono-c text-[11px] uppercase tracking-[0.25em] text-gold">— 02 / About</span>
+              <h2 className="mt-4 font-display text-4xl md:text-5xl leading-tight">A teacher, first.</h2>
             </div>
-            <p className="md:col-span-7 md:col-start-6 text-lg text-muted-foreground leading-relaxed self-end">
-              From government colleges to international curricula, in cities across Punjab.
-            </p>
+            <div className="md:col-span-7 md:col-start-6 space-y-6 text-lg leading-relaxed text-foreground/85">
+              <p>
+                I'm a Mathematics and Computer Science educator based in Lahore. Over two decades I've taught across
+                public colleges, premier private schools, and one-to-one online — from primary classrooms to{" "}
+                <span className="font-display italic">A Level Cambridge candidates</span>.
+              </p>
+              <p className="text-muted-foreground">
+                My approach is patient and structured. Strong fundamentals, clear lesson plans, and assessment that
+                actually moves the needle on student performance.
+              </p>
+            </div>
           </div>
 
-          <ol className="relative">
-            {experience.map((e, i) => (
-              <motion.li
-                key={e.role + e.place}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, margin: "-80px" }}
-                custom={i}
-                variants={fadeUp}
-                className="group grid md:grid-cols-12 gap-4 md:gap-8 py-7 border-t border-foreground/15 hover:bg-foreground/[0.02] transition-colors"
-              >
-                <div className="md:col-span-1 font-mono-c text-xs text-muted-foreground pt-1">
-                  {String(i + 1).padStart(2, "0")}
-                </div>
-                <div className="md:col-span-5">
-                  <div className="font-display text-2xl md:text-3xl leading-tight">{e.role}</div>
-                </div>
-                <div className="md:col-span-4 text-foreground/80 self-center">{e.place}</div>
-                <div className="md:col-span-2 text-sm text-muted-foreground italic self-center md:text-right">
-                  {e.note}
-                </div>
-              </motion.li>
-            ))}
-            <li className="border-t border-foreground/15" />
-          </ol>
-        </div>
-      </section>
-
-      {/* Skills + Education */}
-      <section id="education" className="border-t border-foreground/10 bg-paper-deep/40">
-        <div className="container py-24 md:py-32 grid md:grid-cols-2 gap-16">
-          <div>
-            <span className="font-mono-c text-[11px] uppercase tracking-[0.25em] text-gold">— 03 / Craft</span>
-            <h2 className="mt-4 font-display text-4xl md:text-5xl leading-tight mb-10">Skills.</h2>
-            <ul className="space-y-5">
-              {skills.map((s) => (
-                <li key={s.label} className="flex items-start gap-4 group">
-                  <span className="mt-1 size-9 grid place-items-center border border-foreground/20 group-hover:border-gold group-hover:text-gold transition-colors">
-                    <s.icon className="size-4" />
-                  </span>
-                  <div>
-                    <div className="font-display text-2xl">{s.label}</div>
+          {/* Experience timeline */}
+          <div className="mt-24">
+            <div className="flex items-baseline justify-between mb-10">
+              <h3 className="font-display text-2xl md:text-3xl">Experience</h3>
+              <span className="font-mono-c text-[11px] uppercase tracking-[0.18em] text-muted-foreground">2003 — Present</span>
+            </div>
+            <ol className="relative">
+              {experience.map((e, i) => (
+                <motion.li
+                  key={e.role + e.place}
+                  initial="hidden"
+                  whileInView="show"
+                  viewport={{ once: true, margin: "-80px" }}
+                  custom={i}
+                  variants={fadeUp}
+                  className="grid md:grid-cols-12 gap-4 md:gap-8 py-6 border-t border-foreground/15 hover:bg-foreground/[0.02] transition-colors"
+                >
+                  <div className="md:col-span-1 font-mono-c text-xs text-muted-foreground pt-1">
+                    {String(i + 1).padStart(2, "0")}
                   </div>
-                </li>
+                  <div className="md:col-span-5">
+                    <div className="font-display text-xl md:text-2xl leading-tight">{e.role}</div>
+                  </div>
+                  <div className="md:col-span-4 text-foreground/80 self-center text-sm md:text-base">{e.place}</div>
+                  <div className="md:col-span-2 text-sm text-muted-foreground italic self-center md:text-right">
+                    {e.note}
+                  </div>
+                </motion.li>
               ))}
-            </ul>
-
-            <div className="mt-12">
-              <div className="font-mono-c text-[11px] uppercase tracking-[0.18em] text-muted-foreground mb-3">
-                Languages
-              </div>
-              <div className="flex gap-3 flex-wrap">
-                {["Urdu", "English", "Punjabi"].map((l) => (
-                  <span key={l} className="font-display italic text-2xl text-foreground/80">
-                    {l}
-                    <span className="text-gold">.</span>
-                  </span>
-                ))}
-              </div>
-            </div>
+              <li className="border-t border-foreground/15" />
+            </ol>
           </div>
 
-          <div>
-            <span className="font-mono-c text-[11px] uppercase tracking-[0.25em] text-gold">— 04 / Education</span>
-            <h2 className="mt-4 font-display text-4xl md:text-5xl leading-tight mb-10">Studied at.</h2>
-            <div className="space-y-4">
+          {/* Education */}
+          <div className="mt-24">
+            <div className="flex items-baseline justify-between mb-10">
+              <h3 className="font-display text-2xl md:text-3xl">Education</h3>
+              <span className="font-mono-c text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+                Islamia University of Bahawalpur
+              </span>
+            </div>
+            <div className="grid md:grid-cols-3 gap-4">
               {education.map((ed) => (
                 <div key={ed.deg} className="border border-foreground/15 p-6 bg-card hover:border-gold transition-colors">
                   <div className="flex items-start justify-between gap-4">
@@ -290,60 +291,172 @@ const Index = () => {
         </div>
       </section>
 
-      {/* YouTube */}
-      <section id="youtube" className="border-t border-foreground/10">
+      {/* ============ 03 — PROJECTS ============ */}
+      <section id="projects" className="border-t border-foreground/10">
         <div className="container py-24 md:py-32">
-          <div className="grid md:grid-cols-12 gap-12 items-end mb-12">
-            <div className="md:col-span-7">
-              <span className="font-mono-c text-[11px] uppercase tracking-[0.25em] text-gold">— 05 / Beyond the classroom</span>
+          <div className="grid md:grid-cols-12 gap-12 mb-16">
+            <div className="md:col-span-5">
+              <span className="font-mono-c text-[11px] uppercase tracking-[0.25em] text-gold">— 03 / Projects</span>
               <h2 className="mt-4 font-display text-4xl md:text-6xl leading-[1.05]">
-                Bloom Online <br /><span className="italic">Academy.</span>
+                Selected <br /><span className="italic">work.</span>
               </h2>
             </div>
-            <p className="md:col-span-5 text-lg text-muted-foreground leading-relaxed">
-              An educational YouTube channel where I share lessons, problem walk-throughs, and study guides for
-              students preparing for board and Cambridge examinations.
+            <p className="md:col-span-6 md:col-start-7 text-lg text-muted-foreground leading-relaxed self-end">
+              Programmes, curricula and content I've built across schools, academies and online — each focused on one
+              outcome: students who actually understand.
             </p>
           </div>
 
-          <a
-            href="https://www.youtube.com/@BloomOnlineAcademy"
-            target="_blank"
-            rel="noreferrer"
-            className="group block relative overflow-hidden border border-foreground/15 bg-gradient-to-br from-card to-paper-deep hover:from-foreground hover:to-ink transition-colors"
-          >
-            <div className="p-10 md:p-16 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
-              <div className="flex items-center gap-6">
-                <div className="size-16 md:size-20 grid place-items-center bg-gold text-background">
-                  <Youtube className="size-8 md:size-10" />
-                </div>
-                <div>
-                  <div className="font-mono-c text-xs uppercase tracking-[0.2em] text-muted-foreground group-hover:text-background/60 transition-colors">
-                    Educational content creator
+          <div className="grid md:grid-cols-2 gap-5">
+            {projects.map((p, i) => (
+              <motion.a
+                key={p.title}
+                href={p.href ?? "#contact"}
+                target={p.href ? "_blank" : undefined}
+                rel={p.href ? "noreferrer" : undefined}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, margin: "-60px" }}
+                custom={i}
+                variants={fadeUp}
+                className="group relative flex flex-col justify-between border border-foreground/15 bg-card p-8 md:p-10 min-h-[320px] hover:border-foreground transition-colors overflow-hidden"
+              >
+                <div className="flex items-start justify-between gap-6">
+                  <div>
+                    <div className="font-mono-c text-[11px] uppercase tracking-[0.2em] text-gold">{p.tag}</div>
+                    <h3 className="mt-3 font-display text-3xl md:text-4xl leading-tight">{p.title}</h3>
                   </div>
-                  <div className="font-display text-3xl md:text-4xl mt-2 group-hover:text-background transition-colors">
-                    @BloomOnlineAcademy
+                  <div className="size-12 grid place-items-center border border-foreground/20 group-hover:bg-gold group-hover:text-background group-hover:border-gold transition-colors shrink-0">
+                    <p.icon className="size-5" />
                   </div>
                 </div>
-              </div>
-              <div className="inline-flex items-center gap-2 font-mono-c text-sm uppercase tracking-[0.18em] text-foreground group-hover:text-background transition-colors">
-                Visit channel
-                <ArrowUpRight className="size-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-              </div>
-            </div>
-          </a>
+
+                <p className="mt-6 text-foreground/75 leading-relaxed">{p.desc}</p>
+
+                <div className="mt-8 pt-6 border-t border-foreground/10 flex items-center justify-between gap-4 flex-wrap">
+                  <div className="flex flex-wrap gap-2">
+                    {p.meta.map((m) => (
+                      <span
+                        key={m}
+                        className="font-mono-c text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 border border-foreground/15 text-muted-foreground"
+                      >
+                        {m}
+                      </span>
+                    ))}
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 text-sm font-medium">
+                    {p.cta}
+                    <ArrowUpRight className="size-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </span>
+                </div>
+              </motion.a>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Contact */}
+      {/* ============ 04 — SKILLS ============ */}
+      <section id="skills" className="border-t border-foreground/10 bg-paper-deep/40">
+        <div className="container py-24 md:py-32">
+          <div className="grid md:grid-cols-12 gap-12 mb-16">
+            <div className="md:col-span-5">
+              <span className="font-mono-c text-[11px] uppercase tracking-[0.25em] text-gold">— 04 / Skills</span>
+              <h2 className="mt-4 font-display text-4xl md:text-6xl leading-[1.05]">
+                What I <span className="italic">teach</span>, <br /> and how.
+              </h2>
+            </div>
+            <p className="md:col-span-6 md:col-start-7 text-lg text-muted-foreground leading-relaxed self-end">
+              A toolkit built over twenty years — across boards, syllabi, and very different students.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-x-12 gap-y-8">
+            {skillsCore.map((s, i) => (
+              <motion.div
+                key={s.label}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true }}
+                custom={i}
+                variants={fadeUp}
+              >
+                <div className="flex items-center justify-between gap-4 mb-3">
+                  <div className="flex items-center gap-3">
+                    <s.icon className="size-4 text-gold" />
+                    <span className="font-display text-xl">{s.label}</span>
+                  </div>
+                  <span className="font-mono-c text-xs text-muted-foreground">{s.level}%</span>
+                </div>
+                <div className="h-px bg-foreground/15 relative overflow-hidden">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    whileInView={{ width: `${s.level}%` }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1, delay: i * 0.08, ease: [0.21, 0.47, 0.32, 0.98] }}
+                    className="absolute inset-y-0 left-0 bg-gold h-[2px] -translate-y-[0.5px]"
+                  />
+                </div>
+                <div className="mt-2 text-xs text-muted-foreground">{s.note}</div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Chip groups */}
+          <div className="mt-20 grid md:grid-cols-3 gap-10">
+            <div>
+              <div className="font-mono-c text-[11px] uppercase tracking-[0.2em] text-muted-foreground mb-4 flex items-center gap-2">
+                <School className="size-3.5 text-gold" /> Curricula
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {curricula.map((c) => (
+                  <span key={c} className="font-mono-c text-[11px] uppercase tracking-[0.18em] px-3 py-1.5 border border-foreground/20 text-foreground/80">
+                    {c}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div>
+              <div className="font-mono-c text-[11px] uppercase tracking-[0.2em] text-muted-foreground mb-4 flex items-center gap-2">
+                <Cpu className="size-3.5 text-gold" /> Tools
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {tools.map((t) => (
+                  <span key={t} className="font-mono-c text-[11px] uppercase tracking-[0.18em] px-3 py-1.5 border border-foreground/20 text-foreground/80">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div>
+              <div className="font-mono-c text-[11px] uppercase tracking-[0.2em] text-muted-foreground mb-4 flex items-center gap-2">
+                <Users className="size-3.5 text-gold" /> Languages
+              </div>
+              <div className="flex flex-wrap gap-3">
+                {languages.map((l) => (
+                  <span key={l} className="font-display italic text-2xl text-foreground/80">
+                    {l}<span className="text-gold">.</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ 05 — CONTACT ============ */}
       <section id="contact" className="border-t border-foreground/10 bg-ink text-paper">
         <div className="container py-24 md:py-36">
-          <span className="font-mono-c text-[11px] uppercase tracking-[0.25em] text-gold">— 06 / Get in touch</span>
+          <span className="font-mono-c text-[11px] uppercase tracking-[0.25em] text-gold">— 05 / Contact</span>
           <h2 className="mt-6 font-display text-5xl md:text-8xl leading-[0.95] text-balance">
             Let's help your <br /> <span className="italic text-gold">student</span> succeed.
           </h2>
 
-          <div className="mt-16 grid md:grid-cols-3 gap-8">
+          <p className="mt-8 max-w-xl text-paper/70 text-lg leading-relaxed">
+            Available for online and in-person tutoring across SSC, HSSC, O Level and A Level Mathematics & Computer
+            Science. Send a note — I usually reply within a day.
+          </p>
+
+          <div className="mt-16 grid md:grid-cols-3 gap-5">
             <a
               href="mailto:ndmahsan@gmail.com"
               className="group border border-paper/20 p-8 hover:border-gold transition-colors"
@@ -369,6 +482,19 @@ const Index = () => {
               <Linkedin className="size-5 text-gold" />
               <div className="font-mono-c text-[11px] uppercase tracking-[0.18em] text-paper/60 mt-6">LinkedIn</div>
               <div className="font-display text-2xl mt-2">mohammadnadeemahsan</div>
+            </a>
+          </div>
+
+          <div className="mt-10">
+            <a
+              href="https://www.youtube.com/@BloomOnlineAcademy"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-3 text-paper/80 hover:text-gold transition-colors group"
+            >
+              <Youtube className="size-5" />
+              <span className="font-mono-c text-[11px] uppercase tracking-[0.2em]">@BloomOnlineAcademy</span>
+              <ArrowUpRight className="size-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </a>
           </div>
 
