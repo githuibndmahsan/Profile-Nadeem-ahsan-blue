@@ -186,6 +186,33 @@ const Index = () => {
               <Sparkles className="size-4 text-gold" />
               See projects
             </a>
+            <a
+              href="/Muhammad-Nadeem-Ahsan-CV.pdf"
+              download
+              className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+            >
+              <Download className="size-4" />
+              Download CV
+            </a>
+          </motion.div>
+
+          {/* Quick contact strip */}
+          <motion.div
+            initial="hidden"
+            animate="show"
+            custom={4}
+            variants={fadeUp}
+            className="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-sm text-muted-foreground"
+          >
+            <a href="mailto:ndmahsan@gmail.com" className="inline-flex items-center gap-2 hover:text-foreground transition-colors">
+              <Mail className="size-4 text-gold" /> ndmahsan@gmail.com
+            </a>
+            <a href="tel:+923009623321" className="inline-flex items-center gap-2 hover:text-foreground transition-colors">
+              <Phone className="size-4 text-gold" /> 0300 — 9623321
+            </a>
+            <span className="inline-flex items-center gap-2">
+              <MapPin className="size-4 text-gold" /> Lahore, Pakistan
+            </span>
           </motion.div>
 
           <motion.div
@@ -425,10 +452,10 @@ const Index = () => {
             </div>
             <div>
               <div className="font-mono-c text-[11px] uppercase tracking-[0.2em] text-muted-foreground mb-4 flex items-center gap-2">
-                <Cpu className="size-3.5 text-gold" /> Tools
+                <Users className="size-3.5 text-gold" /> Teaching modes
               </div>
               <div className="flex flex-wrap gap-2">
-                {tools.map((t) => (
+                {teachingModes.map((t) => (
                   <span key={t} className="font-mono-c text-[11px] uppercase tracking-[0.18em] px-3 py-1.5 border border-foreground/20 text-foreground/80">
                     {t}
                   </span>
@@ -437,15 +464,20 @@ const Index = () => {
             </div>
             <div>
               <div className="font-mono-c text-[11px] uppercase tracking-[0.2em] text-muted-foreground mb-4 flex items-center gap-2">
-                <Users className="size-3.5 text-gold" /> Languages
+                <LanguagesIcon className="size-3.5 text-gold" /> Languages
               </div>
-              <div className="flex flex-wrap gap-3">
+              <ul className="space-y-2">
                 {languages.map((l) => (
-                  <span key={l} className="font-display italic text-2xl text-foreground/80">
-                    {l}<span className="text-gold">.</span>
-                  </span>
+                  <li key={l.name} className="flex items-baseline justify-between gap-3 border-b border-foreground/10 pb-2">
+                    <span className="font-display italic text-xl text-foreground/85">
+                      {l.name}<span className="text-gold">.</span>
+                    </span>
+                    <span className="font-mono-c text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                      {l.level}
+                    </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
         </div>
