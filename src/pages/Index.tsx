@@ -1,4 +1,5 @@
 import { motion, type Variants } from "framer-motion";
+import { useEffect, useState } from "react";
 import {
   GraduationCap,
   Mail,
@@ -107,21 +108,86 @@ const fadeUp: Variants = {
 
 /* ---------- Page ---------- */
 
+const NAV_ITEMS = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "projects", label: "Projects" },
+  { id: "skills", label: "Skills" },
+  { id: "contact", label: "Contact" },
+] as const;
+
 const Index = () => {
+  const [activeSection, setActiveSection] = useState<string>("home");
+
+  // Smooth-scroll behaviour for anchor links (with sticky-header offset)
+  useEffect(() => {
+    const previous = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = "smooth";
+    return () => {
+      document.documentElement.style.scrollBehavior = previous;
+    };
+  }, []);
+
+  // Active section highlight via IntersectionObserver
+  useEffect(() => {
+    const sections = NAV_ITEMS
+      .map((n) => document.getElementById(n.id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        // pick the entry most in view
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      {
+        // Account for the 64px sticky header; trigger near the upper third
+        rootMargin: "-20% 0px -65% 0px",
+        threshold: [0, 0.25, 0.5, 0.75, 1],
+      },
+    );
+
+    sections.forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="min-h-screen bg-background text-foreground paper-grain selection:bg-gold/30">
+    <div className="min-h-screen bg-background text-foreground paper-grain selection:bg-gold/30 scroll-smooth">
       {/* ============ NAV ============ */}
       <header className="sticky top-0 z-40 backdrop-blur-md bg-background/70 border-b border-border/60">
         <div className="container flex items-center justify-between h-16">
           <a href="#home" className="font-display text-xl tracking-tight">
             M<span className="text-gold">·</span>N<span className="text-gold">·</span>Ahsan
           </a>
-          <nav className="hidden md:flex gap-8 text-sm text-muted-foreground">
-            <a href="#home" className="hover:text-foreground transition-colors">Home</a>
-            <a href="#about" className="hover:text-foreground transition-colors">About</a>
-            <a href="#projects" className="hover:text-foreground transition-colors">Projects</a>
-            <a href="#skills" className="hover:text-foreground transition-colors">Skills</a>
-            <a href="#contact" className="hover:text-foreground transition-colors">Contact</a>
+          <nav className="hidden md:flex gap-1 text-sm">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`relative px-3 py-2 transition-colors ${
+                    isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {item.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active"
+                      className="absolute left-3 right-3 -bottom-px h-[2px] bg-gold"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    />
+                  )}
+                </a>
+              );
+            })}
           </nav>
           <a
             href="#contact"
@@ -129,6 +195,29 @@ const Index = () => {
           >
             Get in touch
           </a>
+        </div>
+
+        {/* Mobile section indicator */}
+        <div className="md:hidden border-t border-border/60 bg-background/80">
+          <div className="container flex items-center justify-between h-9 text-xs">
+            <span className="font-mono-c uppercase tracking-[0.2em] text-muted-foreground">
+              {String(NAV_ITEMS.findIndex((n) => n.id === activeSection) + 1).padStart(2, "0")}
+              <span className="mx-2 text-foreground/30">/</span>
+              <span className="text-foreground">
+                {NAV_ITEMS.find((n) => n.id === activeSection)?.label ?? "Home"}
+              </span>
+            </span>
+            <div className="flex gap-1">
+              {NAV_ITEMS.map((n) => (
+                <span
+                  key={n.id}
+                  className={`h-1 w-4 rounded-full transition-colors ${
+                    activeSection === n.id ? "bg-gold" : "bg-foreground/15"
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
         </div>
       </header>
 
