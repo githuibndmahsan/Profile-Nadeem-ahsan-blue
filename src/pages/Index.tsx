@@ -262,7 +262,40 @@ const Index = () => {
                 My approach is patient and structured. Strong fundamentals, clear lesson plans, and assessment that
                 actually moves the needle on student performance.
               </p>
+
+              <ul className="pt-4 grid sm:grid-cols-2 gap-x-6 gap-y-3 text-base">
+                {[
+                  "Experienced Math & CS teacher",
+                  "SSC, HSSC, O & A Level",
+                  "Online & classroom teaching",
+                  "Lesson planning & assessment",
+                ].map((b) => (
+                  <li key={b} className="flex items-start gap-2 text-foreground/80">
+                    <CheckCircle2 className="size-4 text-gold mt-1 shrink-0" />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
+          </div>
+
+          {/* Fast facts panel */}
+          <div className="mt-16 grid grid-cols-2 md:grid-cols-4 border border-foreground/15 bg-card divide-x divide-foreground/15">
+            {[
+              { icon: MapPin, label: "Based in", value: "Lahore, Pakistan" },
+              { icon: Cake, label: "Date of birth", value: "11 Oct 1978" },
+              { icon: School, label: "Alma mater", value: "IUB" },
+              { icon: Youtube, label: "YouTube", value: "@BloomOnlineAcademy" },
+            ].map((f) => (
+              <div key={f.label} className="p-5 md:p-6">
+                <div className="flex items-center gap-2 font-mono-c text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                  <f.icon className="size-3.5 text-gold" /> {f.label}
+                </div>
+                <div className="mt-2 font-display text-lg md:text-xl text-foreground/90 break-words">
+                  {f.value}
+                </div>
+              </div>
+            ))}
           </div>
 
           {/* Experience timeline */}
