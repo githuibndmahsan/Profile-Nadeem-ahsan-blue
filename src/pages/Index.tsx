@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import {
   GraduationCap,
   Mail,
@@ -38,9 +38,13 @@ const education = [
   { deg: "B.Sc.", inst: "Islamia University of Bahawalpur", focus: "Mathematics & Computer Science" },
 ];
 
-const fadeUp = {
+const fadeUp: Variants = {
   hidden: { opacity: 0, y: 24 },
-  show: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.6, delay: i * 0.05, ease: [0.21, 0.47, 0.32, 0.98] } }),
+  show: (i: number = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, delay: i * 0.05, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] },
+  }),
 };
 
 const Index = () => {
