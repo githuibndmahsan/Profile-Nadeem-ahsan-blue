@@ -1,0 +1,26 @@
+import { motion, type Variants } from "framer-motion";
+import { useEffect, useState } from "react";
+import {
+  GraduationCap,
+  Mail,
+  Phone,
+  Linkedin,
+  Youtube,
+  BookOpen,
+  Code2,
+  Users,
+  Calendar,
+  MapPin,
+  ArrowUpRight,
+  Sparkles,
+  Cpu,
+  Sigma,
+  PenLine,
+  School,
+  Cake,
+  Download,
+  Languages as LanguagesIcon,
+  CheckCircle2,
+  MessageCircle,
+} from "lucide-react";
+import { FuturisticBackground } from "@/components/FuturisticBackground";

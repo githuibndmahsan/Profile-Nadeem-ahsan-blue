@@ -134,6 +134,10 @@ All colors MUST be HSL.
   .font-mono-c {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
   }
+
+  .font-futuristic {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
 }
 
 @layer utilities {
